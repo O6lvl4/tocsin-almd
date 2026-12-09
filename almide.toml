@@ -6,4 +6,10 @@ version = "0.1.0"
 almide-sqlite = { git = "https://github.com/almide/almide-sqlite" }
 
 [permissions]
-native = ["almide_sqlite"]
+allow = ["Net.fetch", "IO.stdout", "Env.read", "Proc", "Time"]
+native = ["https://github.com/almide/almide-sqlite"]
+# The GitHub search url and the Hacker News item urls are built when it runs, on these
+# two hosts only.
+net = ["api.github.com:443", "hacker-news.firebaseio.com:443"]
+env = ["GITHUB_TOKEN"]
+proc = ["claude"]
