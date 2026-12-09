@@ -80,7 +80,7 @@ pub effect fn poll_hackernews() -> List[types.RawSignal] = {
   let now = datetime.now()
   let top_resp = http.get("https://hacker-news.firebaseio.com/v0/topstories.json")!
   let top_ids = match json.parse(top_resp) {
-    Ok(arr) => value.as_array(arr)? ?? [] |> list.take(50),
+    Ok(arr) => (value.as_array(arr)? ?? []) |> list.take(50),
     Err(_)  => [],
   }
 
